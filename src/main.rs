@@ -12,12 +12,33 @@ use rand::Rng;
 
 use std::cmp::Ordering;
 
+fn generate_random_number() -> u32 {
+    rand::rng().random_range(1..=100)
+}
+
+fn check_condition(guess: u32, secret_number: u32) -> bool{
+    match guess.cmp(&secret_number) {
+        Ordering::Less => {
+            println!("Too low");
+            return false;
+        }
+        Ordering::Greater => {
+            println!("Too big");
+            return false;
+        }
+        Ordering::Equal => { 
+            println!("You win!");
+            return true;
+        }
+    }
+}
+
 //entry point to the program (like C)
 fn main() {
     println!("Guess the number!");
 
     //generate the random number for the user to guess
-    let secret_number = rand::rng().random_range(1..=100);
+    let secret_number = generate_random_number();
 
     //loop until broken
     loop {
@@ -39,14 +60,9 @@ fn main() {
         };
 
         println!("You guessed: {guess}");
-
-        match guess.cmp(&secret_number) {
-            Ordering::Less => println!("Too small"),
-            Ordering::Greater => println!("Too big"),
-            Ordering::Equal => { 
-                println!("You win!");
-                break;
-            }
+        
+        if(check_condition(guess, secret_number)) {
+            break;
         }
     }
 }
